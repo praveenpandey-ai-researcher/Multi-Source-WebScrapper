@@ -1,0 +1,140 @@
+[
+  {
+    "source_url": "https://towardsdatascience.com/let-the-ai-do-the-experimenting/",
+    "source_type": "blog",
+    "title": "Let the AI Do the Experimenting | Towards Data Science",
+    "author": "Mariya Mansurova",
+    "published_date": "2026-04-28",
+    "language": "en",
+    "region": "Unknown",
+    "topic_tags": [
+      "AI",
+      "Data Science"
+    ],
+    "trust_score": 0.67,
+    "content_chunks": [
+      "Content behind paywall or unavailable."
+    ]
+  },
+  {
+    "source_url": "https://machinelearningmastery.com/building-ai-agents-with-local-small-language-models/",
+    "source_type": "blog",
+    "title": "Building AI Agents with Local Small Language Models - MachineLearningMastery.com",
+    "author": "Jason Brownlee",
+    "published_date": "Unknown",
+    "language": "en",
+    "region": "Unknown",
+    "topic_tags": [
+      "AI",
+      "Python",
+      "Agents",
+      "Language Models"
+    ],
+    "trust_score": 0.7,
+    "content_chunks": [
+      "In this article, you will learn how to build a fully functional AI agent that runs entirely on your own machine using small language models, with no internet connection and no API costs required. Topics we will cover include: Building AI Agents with Local Small Language Models Image by Editor",
+      "The idea of building your own AI agent used to feel like something only big tech companies could pull off. You needed expensive cloud APIs, massive servers, and deep pockets. That picture has changed completely.",
+      "Today, developers &emdash including those just starting out &emdash can build fully functional AI agents that run entirely on their own computer, with no internet connection required (after initial setup and configuration) and no API bills to worry about. This is made possible by a new generation of small language models (SLMs): compact, efficient AI models that are powerful enough to reason, plan, and respond, yet light enough to run on a standard laptop or desktop.",
+      "In this article, you will learn how to build a local AI agent from scratch using the popular tools Ollama and LangChain/LangGraph. Whether you are a beginner who is just getting comfortable with Python or an intermediate developer exploring AI, this article is written for you. An AI agent is a program that uses a language model to think, make decisions, and take actions in order to complete a goal. Unlike a regular chatbot that only responds to messages, an agent can:",
+      "Think of it like the difference between a calculator and an assistant. A calculator waits for your input. An assistant thinks about your goal, figures out the steps, and works through them. A basic agent has three parts: Small language models (SLMs) are AI models trained on large amounts of text data — similar to large models like GPT-4 — but designed to be much more lightweight.",
+      "Where GPT-4 might have hundreds of billions of parameters, an SLM like Phi-3, Mistral 7B, or Llama 3.2 (3B) has between 1 billion and 13 billion parameters. That makes them small enough to run on a regular computer with a modern CPU or a consumer-grade GPU. Here are some popular SLMs worth knowing: If you are unsure which model to start with, go with Phi-3 Mini or Llama 3.2 (3B). They are well-documented, beginner-friendly, and perform well on local machines.",
+      "You might be wondering: why not just use the OpenAI API or Google Gemini? Fair question. Here is why local SLMs are worth your attention: Here is a quick overview of the three tools this guide uses: Ollama is a free, open-source tool that lets you download and run language models on your local machine with a single command. It handles all the complex setup behind the scenes so you can focus on building.",
+      "LangChain is a popular framework for building applications powered by language models. LangGraph is an extension of LangChain that helps you build agent workflows, defining how your agent thinks and acts step by step using a graph-based structure. Before you write any agent code, you need to set up your tools. Go to ollama.com and download the installer for your operating system (Windows, Mac, or Linux). Once installed, open your terminal and pull a model:",
+      "This downloads the Phi-3 Mini model to your machine. To confirm it works, run: You should see a prompt where you can chat with the model directly. Type /bye to exit. Create a virtual environment and install the required packages: For Linux/Mac: On Windows: Install the required libraries: You need Python 3.9 or later. Check your version with: Now for the exciting part. Let us build a simple agent that can answer questions and use a basic tool — a calculator. In your agent.py file, paste this:",
+      "Here is what is happening: Run the script: You will see the agent’s thought process printed in the terminal before it produces the final answer. A real agent needs to remember what was said earlier in a conversation. Here is how to add conversation memory and a second tool — a simple knowledge base lookup. In your agent_with_memory.py file: Note: eval() is used here for instructional purposes, but should never be used on untrusted input in production code.",
+      "With ConversationBufferMemory, the agent remembers your previous messages in the same session. This makes it behave more like a real assistant rather than a stateless chatbot. Running AI agents locally with SLMs is powerful, but it is important to be honest about the trade-offs: When to use local SLMs: For prototyping, learning, privacy-sensitive projects, offline use cases, and applications where the cost of cloud APIs is a concern.",
+      "When to use cloud models: For production applications that demand high accuracy, handle complex tasks, or serve many users simultaneously. Building AI agents with local small language models is no longer a niche skill reserved for AI researchers. With tools like Ollama and LangChain/LangGraph, any developer with a working Python environment can have a local agent running in under an hour. Here is what you covered in this article:",
+      "The best way to learn this deeply is to build something. Start with the code examples in this guide, swap in a different model (I suggest you try Mistral 7B next), and keep adding tools until your agent can do something genuinely useful to you."
+    ]
+  },
+  {
+    "source_url": "https://www.geeksforgeeks.org/system-design/system-design-tutorial/",
+    "source_type": "blog",
+    "title": "System Design Tutorial - GeeksforGeeks",
+    "author": "GeeksForGeeks",
+    "published_date": "2021-07-14",
+    "language": "en",
+    "region": "Unknown",
+    "topic_tags": [
+      "AI",
+      "Machine Learning",
+      "System Design",
+      "Python"
+    ],
+    "trust_score": 0.67,
+    "content_chunks": [
+      "System Design is the process of designing the architecture, components, and interfaces for a system so that it meets the end-user requirements. This specifically designed System Design tutorial will help you to learn and master System Design concepts in the most efficient way, from the basics to the advanced level.",
+      "System design is important for anyone who wants to build a robust, scalable, and efficient software application. Whether you are building a small-scale application or a large one, understanding system design allows you to architect solutions that can handle real-world complexities. Core concepts to get started with system design. Focuses on system architecture, components, and their interactions. Common architectural patterns used in system design. Concepts and strategies for growing applications",
+      "Databases, storage systems, and how they are used in system design. Core system qualities that impact user experience and system health. Traffic distribution techniques in system design. Performance optimization metrics and caching strategies. Focuses on orchestrating communication, queuing messages, and limiting traffic in scalable systems. Networking, caching, and real-time communication fundamentals.",
+      "Explains event-driven concepts, patterns, and comparisons commonly discussed in system design interviews. Testing methods and deployment pipelines to build robust systems. Explains authentication, authorization, encryption, and disaster recovery in system design. Explains consensus algorithms, tracing, and security considerations in distributed system design. Explains how to optimize system performance and estimate software costs effectively.",
+      "Detailed design of system components, focusing on implementation-level structure and code organization Explains how to design classes, modules, and interfaces in system design interviews. Explains SOLID, DRY, KISS, and YAGNI principles for robust software design Visualizing system design using UML diagrams. Explains commonly asked design patterns and their applications in scalable software design.",
+      "Real-world system design examples and common interview questions to practice scalable and efficient architectures. Practical advice and strategies to effectively tackle system design questions in interviews."
+    ]
+  },
+  {
+    "source_url": "https://youtu.be/E0Hmnixke2g",
+    "source_type": "youtube",
+    "title": "All Machine Learning algorithms explained in 17 min",
+    "author": "Infinite Codes",
+    "published_date": "Unknown",
+    "language": "en",
+    "region": "Unknown",
+    "topic_tags": [
+      "AI",
+      "Machine Learning",
+      "Python",
+      "Tutorial"
+    ],
+    "trust_score": 0.53,
+    "content_chunks": [
+      "All Machine Learning algorithms intuitively explained in 17 min#########################################I just started my own Patreon, in case you want to su... Transcript unavailable."
+    ]
+  },
+  {
+    "source_url": "https://youtu.be/FwOTs4UxQS4",
+    "source_type": "youtube",
+    "title": "AI Agents, Clearly Explained",
+    "author": "Jeff Su",
+    "published_date": "Unknown",
+    "language": "ca",
+    "region": "Unknown",
+    "topic_tags": [
+      "AI",
+      "Python",
+      "Agents",
+      "Tutorial"
+    ],
+    "trust_score": 0.53,
+    "content_chunks": [
+      "My AI Toolkit: https://academy.jeffsu.org/ai-toolkit?utm_source=youtube&utm_medium=video&utm_campaign=177Understanding AI Agents doesn't require a technical ... Transcript unavailable."
+    ]
+  },
+  {
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/19842886/",
+    "source_type": "pubmed",
+    "title": "X-rays surgical revolution.",
+    "author": "Luis H Toledo-Pereyra",
+    "journal": "Journal of investigative surgery : the official journal of the Academy of Surgical Research",
+    "published_date": "2009",
+    "language": "en",
+    "region": "Unknown",
+    "topic_tags": [
+      "AI",
+      "Healthcare",
+      "Genomics"
+    ],
+    "trust_score": 0.73,
+    "content_chunks": [
+      "Wilhelm Roentgen (1845-1923) created a surgical revolution with the discovery of the X-rays in late 1895 and the subsequent introduction of this technique for the management of surgical patients. No other physician or scientist had ever imagined such a powerful and worthwhile discovery. Other scientists paved the way for Roentgen to approach the use of these new X-rays for medical purposes. In this way, initially, and prior to Roentgen, Thompson, Hertz, and Lenard applied themselves to the early developments of this technology. They made good advances but never reached the clearly defined understanding brought about by Roentgen. The use of a Crookes tube, a barium platinocyanide screen, with fluorescent light and the generation of energy to propagate the cathode rays were the necessary elements for the conception of an X-ray picture. On November 8, 1895, Roentgen began his experiments on X-ray technology when he found that some kind of rays were being produced by the glass of the tube opposite to the cathode. The development of a photograph successfully completed this early imaging process. After six intense weeks of research, on December 22, he obtained a photograph of the hand of his wife, the first X-ray ever made. This would be a major contribution to the world of medicine and surgery.",
+      "MeSH Terms: History, 19th Century, History, 20th Century, Humans, Radiography, X-Rays"
+    ],
+    "keywords": [],
+    "mesh_terms": [
+      "History, 19th Century",
+      "History, 20th Century",
+      "Humans",
+      "Radiography",
+      "X-Rays"
+    ]
+  }
+]
