@@ -6,6 +6,8 @@ from langdetect import detect
 from youtube_transcript_api import YouTubeTranscriptApi, TranscriptsDisabled, NoTranscriptFound
 import requests
 from bs4 import BeautifulSoup
+from utils.chunking import chunk_content
+from utils.tagging import auto_tag
 
 # ──────────────────────────────────────────────
 # CONFIGURATION
@@ -54,30 +56,6 @@ def clean_text(text):
 
 
 # ──────────────────────────────────────────────
-# HELPER: Chunk transcript into segments
-# ──────────────────────────────────────────────
-
-def chunk_content(text, max_chunk_size=500):
-    """Split text into chunks by sentences/paragraphs."""
-    paragraphs = [p.strip() for p in text.split('\n') if p.strip()]
-    chunks = []
-    current_chunk = ""
-
-    for para in paragraphs:
-        if len(current_chunk) + len(para) <= max_chunk_size:
-            current_chunk += " " + para
-        else:
-            if current_chunk:
-                chunks.append(current_chunk.strip())
-            current_chunk = para
-
-    if current_chunk:
-        chunks.append(current_chunk.strip())
-
-    return chunks
-
-
-# ──────────────────────────────────────────────
 # HELPER: Detect language
 # ──────────────────────────────────────────────
 
@@ -86,34 +64,6 @@ def detect_language(text):
         return detect(text[:500])
     except Exception:
         return "unknown"
-
-
-# ──────────────────────────────────────────────
-# HELPER: Topic Tagging
-# ──────────────────────────────────────────────
-
-TOPIC_KEYWORDS = {
-    "AI": ["artificial intelligence", "ai", "chatgpt", "llm", "gpt"],
-    "Machine Learning": ["machine learning", "ml", "neural network", "deep learning"],
-    "Data Science": ["data science", "data analysis", "pandas", "numpy"],
-    "Web Scraping": ["scraping", "scraper", "beautifulsoup", "selenium"],
-    "System Design": ["system design", "architecture", "scalability", "load balancer"],
-    "Healthcare": ["healthcare", "medical", "clinical", "patient"],
-    "NLP": ["nlp", "natural language", "text processing", "tokenization"],
-    "Python": ["python", "pip", "script", "function", "class"],
-    "Agents": ["agent", "autonomous", "agentic", "tool use"],
-    "Language Models": ["language model", "slm", "small language", "local model"],
-    "Tutorial": ["tutorial", "how to", "guide", "step by step", "explained"],
-}
-
-def auto_tag(text):
-    """Generate topic tags based on keyword matching."""
-    text_lower = text.lower()
-    tags = []
-    for tag, keywords in TOPIC_KEYWORDS.items():
-        if any(kw in text_lower for kw in keywords):
-            tags.append(tag)
-    return tags if tags else ["General"]
 
 
 # ──────────────────────────────────────────────
@@ -262,7 +212,6 @@ def scrape_all_youtube():
 
     print(f"\n✅ Saved {len(results)} YouTube videos to {output_path}")
     return results
-
 
 # ──────────────────────────────────────────────
 # ENTRY POINT

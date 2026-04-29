@@ -5,6 +5,8 @@ import os
 import re
 from langdetect import detect
 import time
+from utils.chunking import chunk_content
+from utils.tagging import auto_tag
 
 # ──────────────────────────────────────────────
 # CONFIGURATION
@@ -31,29 +33,6 @@ def clean_text(text):
 
 
 # ──────────────────────────────────────────────
-# HELPER: Chunk content
-# ──────────────────────────────────────────────
-
-def chunk_content(text, max_chunk_size=500):
-    paragraphs = [p.strip() for p in text.split('\n') if p.strip()]
-    chunks = []
-    current_chunk = ""
-
-    for para in paragraphs:
-        if len(current_chunk) + len(para) <= max_chunk_size:
-            current_chunk += " " + para
-        else:
-            if current_chunk:
-                chunks.append(current_chunk.strip())
-            current_chunk = para
-
-    if current_chunk:
-        chunks.append(current_chunk.strip())
-
-    return chunks
-
-
-# ──────────────────────────────────────────────
 # HELPER: Detect language
 # ──────────────────────────────────────────────
 
@@ -62,32 +41,6 @@ def detect_language(text):
         return detect(text[:500])
     except Exception:
         return "unknown"
-
-
-# ──────────────────────────────────────────────
-# HELPER: Topic Tagging
-# ──────────────────────────────────────────────
-
-TOPIC_KEYWORDS = {
-    "AI": ["artificial intelligence", "ai", "machine learning", "deep learning"],
-    "Healthcare": ["healthcare", "medical", "clinical", "patient", "disease", "treatment"],
-    "Genomics": ["genome", "genomics", "dna", "rna", "gene", "sequencing"],
-    "Neuroscience": ["brain", "neural", "neuron", "cognitive", "neurological"],
-    "Drug Research": ["drug", "therapy", "pharmaceutical", "dosage", "clinical trial"],
-    "Epidemiology": ["epidemiology", "prevalence", "incidence", "population", "cohort"],
-    "Bioinformatics": ["bioinformatics", "computational biology", "protein", "sequence"],
-    "Data Science": ["data analysis", "statistics", "regression", "dataset"],
-    "NLP": ["natural language", "text mining", "nlp", "information extraction"],
-    "Public Health": ["public health", "mortality", "morbidity", "vaccination", "pandemic"],
-}
-
-def auto_tag(text):
-    text_lower = text.lower()
-    tags = []
-    for tag, keywords in TOPIC_KEYWORDS.items():
-        if any(kw in text_lower for kw in keywords):
-            tags.append(tag)
-    return tags if tags else ["Biomedical Research"]
 
 
 # ──────────────────────────────────────────────
